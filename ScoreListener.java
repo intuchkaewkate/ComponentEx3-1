@@ -1,5 +1,8 @@
-import java.util.EventListener;
+public class ScoreListener implements ScoreListenerInterface {
 
-public interface ScoreListener extends EventListener {
-    void updateScore(ScoreEvent event);
+    @Override
+    public void scoreChange(ScoreEvent event) {
+        System.out.println("Live Score: " + event.getScore());
+    }
+
 }

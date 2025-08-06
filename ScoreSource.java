@@ -3,25 +3,25 @@ import java.util.ArrayList;
 public class ScoreSource {
     private String score;
 
-    private ArrayList<ScoreListener> listeners = new ArrayList<>();
+    private ArrayList<ScoreListenerInterface> listeners = new ArrayList<>();
 
     public ScoreSource(String score) {
         this.score = score;
     }
 
-    public void addScoreListener(ScoreListener listener) {
+    public void addScoreListener(ScoreListenerInterface listener) {
         listeners.add(listener);
     }
 
-    public void removeScoreListener(ScoreListener listener) {
+    public void removeScoreListener(ScoreListenerInterface listener) {
         listeners.remove(listener);
     }
 
-    public void updateScore(String newScore) {
+    public void setScoreLine(String newScore) {
         this.score = newScore;
         ScoreEvent event = new ScoreEvent(this, score);
-        for (ScoreListener listener : listeners) {
-            listener.updateScore(event);
+        for (ScoreListenerInterface listener : listeners) {
+            listener.scoreChange(event);
         }
     }
 
