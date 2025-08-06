@@ -5,10 +5,6 @@ public class ScoreSource {
 
     private ArrayList<ScoreListenerInterface> listeners = new ArrayList<>();
 
-    public ScoreSource(String score) {
-        this.score = score;
-    }
-
     public void addScoreListener(ScoreListenerInterface listener) {
         listeners.add(listener);
     }
